@@ -1,45 +1,68 @@
-# Titanic Survival Prediction
+# Predicción de supervivencia en el Titanic
 
-## Descripción
-Este proyecto se centra en predecir la supervivencia de los pasajeros del Titanic utilizando modelos de clasificación. Se realiza un análisis exploratorio de datos (EDA) y se implementan varios modelos de machine learning para lograr este objetivo.
+Proyecto de clasificación para predecir si un pasajero sobrevivió al hundimiento del Titanic, a partir de sus características (clase, sexo, edad, tarifa, entre otras).
 
-## Instrucciones de Uso
-- Clona este repositorio: `git clone https://github.com/victoryema/titanic-survival-prediction.git`
-- Instala las dependencias: `pip install -r requirements.txt`
-- Ejecuta el notebook principal: `jupyter notebook Titanic_Survival_Prediction.ipynb`
+## Resultado principal
 
-## Dependencias
-- pandas
-- numpy
-- matplotlib
-- seaborn
-- scikit-learn
+El mejor modelo es **Random Forest**, con un **accuracy de 84,4%** en validación cruzada estratificada de 5 particiones.
 
-## Estructura del Proyecto
-- `data/`: Contiene los conjuntos de datos (train_titanic.csv, test_titanic.csv, gender_submission.csv).
-- `notebooks/`: Archivos Jupyter Notebook para el análisis exploratorio y la implementación de modelos.
-- `README.md`: Documentación principal del proyecto.
-- `requirements.txt`: Lista de dependencias del proyecto.
+| Modelo | Accuracy (validación cruzada) |
+|---|---|
+| Random Forest | 0,844 |
+| Decision Tree | 0,837 |
+| Logistic Regression | 0,807 |
+| KNN | 0,765 |
 
-## Conjunto de Datos
-Se utiliza el conjunto de datos del Titanic, que incluye información sobre pasajeros como nombre, sexo, edad, clase, tarifa, etc.
+## Hallazgos
 
-## Análisis Exploratorio de Datos (EDA)
-- Se exploran las relaciones entre diferentes atributos y la variable objetivo (Survived).
-- Se presenta un resumen de estadísticas descriptivas y visualizaciones clave.
+- **Sexo y clase** fueron los factores más determinantes: el 74% de las mujeres sobrevivió, frente al 19% de los hombres.
+- Las variables más importantes del modelo fueron la tarifa, la edad, el sexo y el título "Mr", extraído del nombre del pasajero.
+- **Escalar las variables** mejoró SVC y KNN de 0,68–0,72 a 0,81, pero los modelos de árboles siguieron siendo superiores.
+- El modelo identifica al 91% de quienes no sobrevivieron, pero solo al 74% de quienes sí sobrevivieron.
 
-## Modelos Utilizados
-- Logistic Regression
-- Decision Tree
-- Random Forest
-- K-Nearest Neighbors
-- Gaussian NB
+## Proceso
 
-## Resultados
-Los modelos Decision Tree y Random Forest destacan con una precisión del 89% y 92%, respectivamente.
+1. **Análisis exploratorio:** relación de cada variable con la supervivencia.
+2. **Ingeniería de variables:** extracción del título desde el nombre, creación de `FamilySize` e `IsAlone`, imputación de valores faltantes.
+3. **Modelación:** comparación de 9 algoritmos con validación cruzada, análisis del efecto del escalado y ajuste de hiperparámetros con `GridSearchCV`.
+4. **Evaluación:** análisis de errores con matriz de confusión e importancia de variables.
+
+## Una lección del proyecto
+
+La primera versión evaluaba los modelos contra `gender_submission.csv`, un archivo de ejemplo de Kaggle que no contiene los resultados reales. Eso inflaba el accuracy hasta un 92%. Al detectarlo, la evaluación se cambió a validación cruzada sobre los datos de entrenamiento, lo que entrega el desempeño real del modelo.
+
+## Estructura del proyecto
+
+```
+├── data/
+│   ├── train_titanic.csv
+│   └── test_titanic.csv
+├── notebooks/
+│   └── titanic.ipynb
+├── outputs/
+│   └── submission.csv
+├── requirements.txt
+└── README.md
+```
+
+## Cómo ejecutarlo
+
+```bash
+git clone https://github.com/victorurravalenzuela/Titanic-clasificacion.git
+cd Titanic-clasificacion
+python -m venv .venv
+.venv\Scripts\activate        # En Linux o Mac: source .venv/bin/activate
+pip install -r requirements.txt
+jupyter notebook notebooks/titanic.ipynb
+```
+
+Probado con Python 3.13.
+
+## Datos
+
+Competencia [Titanic - Machine Learning from Disaster](https://www.kaggle.com/competitions/titanic) de Kaggle.
 
 ## Autor
-Víctor Urra
 
-## Agradecimientos
-Agradezco a la comunidad de machine learning y a las bibliotecas como scikit-learn por su invaluable contribución.
+Víctor Urra Valenzuela
+
